@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central Bank Digital Currencies: A Primer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=DM+Sans:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --panel: #1a2332;
+  --panel-surface: #243040;
+  --panel-text: #e8edf3;
+  --panel-muted: #8899aa;
+  --text: #1a1a1a;
+  --muted: #6b7264;
+  --accent: #2d6a4f;
+  --accent-bright: #40916c;
+  --accent-light: #f0f7f2;
+  --warm: #f5f0e6;
+  --warm-dark: #e8dfd0;
+  --border: #ddd6c8;
+  --info: #1d4e89;
+  --info-light: #e8f0fb;
+  --warning: #b5651d;
+  --warning-light: #fef3e2;
+  --negative: #c1121f;
+  --negative-light: #fde8e8;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.75;
+  font-size:16.5px;
+  -webkit-font-smoothing:antialiased;
+}
+.container{max-width:880px;margin:0 auto;padding:0 1.5rem 5rem}
+
+/* Header */
+.site-header{
+  padding:3.5rem 1rem 2rem;
+  text-align:center;
+  position:relative;
+}
+.site-header::after{
+  content:'';display:block;width:60px;height:3px;
+  background:var(--accent);margin:1.5rem auto 0;border-radius:2px;
+}
+.site-header .label{
+  font-size:.7rem;text-transform:uppercase;letter-spacing:.15em;
+  color:var(--muted);font-weight:500;margin-bottom:.5rem;
+}
+.site-header h1{
+  font-family:'Fraunces',serif;font-size:2rem;font-weight:500;
+  font-variation-settings:'opsz' 40;line-height:1.25;color:var(--text);
+  max-width:600px;margin:0 auto;
+}
+.site-header .subtitle{
+  color:var(--muted);font-size:.92rem;margin-top:.75rem;
+  max-width:600px;margin-left:auto;margin-right:auto;
+}
+
+/* Sections */
+.section{
+  margin-top:3rem;
+}
+.section-number{
+  font-family:'Fraunces',serif;
+  font-size:.8rem;
+  font-weight:600;
+  color:var(--accent);
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  margin-bottom:.5rem;
+}
+.section h2{
+  font-family:'Fraunces',serif;
+  font-size:1.45rem;
+  font-weight:500;
+  font-variation-settings:'opsz' 36;
+  line-height:1.3;
+  margin-bottom:1rem;
+  color:var(--text);
+}
+.section h3{
+  font-family:'Fraunces',serif;
+  font-size:1.1rem;
+  font-weight:600;
+  font-variation-settings:'opsz' 28;
+  line-height:1.4;
+  margin:1.75rem 0 .75rem;
+  color:var(--text);
+}
+.section p{
+  margin-bottom:1rem;
+  font-size:.95rem;
+}
+
+/* Key concept callout */
+.key-concept{
+  background:var(--accent-light);
+  border-left:3px solid var(--accent);
+  padding:1.25rem 1.5rem;
+  border-radius:0 8px 8px 0;
+  margin:1.5rem 0;
+  font-size:.93rem;
+}
+.key-concept strong{
+  color:var(--accent);
+  display:block;
+  font-size:.78rem;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  margin-bottom:.35rem;
+}
+
+/* Warning / context callout */
+.context-box{
+  background:var(--warning-light);
+  border-left:3px solid var(--warning);
+  padding:1.25rem 1.5rem;
+  border-radius:0 8px 8px 0;
+  margin:1.5rem 0;
+  font-size:.93rem;
+}
+.context-box strong{
+  color:var(--warning);
+  display:block;
+  font-size:.78rem;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  margin-bottom:.35rem;
+}
+
+/* Info callout */
+.info-box{
+  background:var(--info-light);
+  border-left:3px solid var(--info);
+  padding:1.25rem 1.5rem;
+  border-radius:0 8px 8px 0;
+  margin:1.5rem 0;
+  font-size:.93rem;
+}
+.info-box strong{
+  color:var(--info);
+  display:block;
+  font-size:.78rem;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  margin-bottom:.35rem;
+}
+
+/* Money flow diagram */
+.flow-diagram{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:2rem 1.5rem;
+  margin:1.75rem 0;
+  overflow-x:auto;
+}
+.flow-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.5rem;
+  flex-wrap:wrap;
+  margin-bottom:1rem;
+}
+.flow-row:last-child{margin-bottom:0}
+.flow-box{
+  background:var(--warm);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:.6rem 1.1rem;
+  font-size:.82rem;
+  font-weight:500;
+  text-align:center;
+  white-space:nowrap;
+}
+.flow-box.central-bank{
+  background:var(--accent);
+  color:#fff;
+  border-color:var(--accent);
+}
+.flow-box.commercial-bank{
+  background:var(--info-light);
+  border-color:var(--info);
+  color:var(--info);
+}
+.flow-box.you{
+  background:var(--warning-light);
+  border-color:var(--warning);
+  color:var(--warning);
+}
+.flow-box.cbdc{
+  background:var(--accent-light);
+  border-color:var(--accent);
+  color:var(--accent);
+}
+.flow-arrow{
+  font-size:1.1rem;
+  color:var(--muted);
+  flex-shrink:0;
+}
+.flow-label{
+  font-size:.75rem;
+  color:var(--muted);
+  text-align:center;
+  margin-bottom:.75rem;
+  font-weight:500;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+
+/* Design dimension explorer */
+.dimension-explorer{
+  margin:2rem 0;
+}
+.dimension-tabs{
+  display:flex;
+  gap:.35rem;
+  flex-wrap:wrap;
+  margin-bottom:0;
+}
+.dim-tab{
+  background:var(--warm);
+  border:1px solid var(--border);
+  border-bottom:none;
+  border-radius:8px 8px 0 0;
+  padding:.65rem 1.1rem;
+  font-size:.82rem;
+  font-weight:600;
+  color:var(--muted);
+  cursor:pointer;
+  transition:all .2s;
+  font-family:'DM Sans',sans-serif;
+}
+.dim-tab:hover{
+  background:var(--warm-dark);
+  color:var(--text);
+}
+.dim-tab[aria-selected="true"]{
+  background:var(--surface);
+  color:var(--accent);
+  border-color:var(--border);
+  position:relative;
+  z-index:1;
+}
+.dim-panel{
+  display:none;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:0 8px 8px 8px;
+  padding:1.75rem;
+}
+.dim-panel.active{display:block}
+.dim-panel h4{
+  font-family:'Fraunces',serif;
+  font-size:1.05rem;
+  font-weight:600;
+  margin-bottom:.75rem;
+  color:var(--text);
+}
+.dim-panel p{
+  font-size:.9rem;
+  margin-bottom:.75rem;
+}
+
+/* Comparison cards within dimension panels */
+.compare-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1rem;
+  margin:1rem 0;
+}
+@media(max-width:600px){.compare-grid{grid-template-columns:1fr}}
+.compare-card{
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:1.25rem;
+  background:var(--bg);
+}
+.compare-card h5{
+  font-family:'Fraunces',serif;
+  font-size:.92rem;
+  font-weight:600;
+  margin-bottom:.5rem;
+  color:var(--text);
+}
+.compare-card p{
+  font-size:.85rem;
+  line-height:1.65;
+  margin-bottom:.5rem;
+}
+.compare-card .tag{
+  display:inline-block;
+  font-size:.7rem;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  padding:.2rem .55rem;
+  border-radius:4px;
+  margin-top:.25rem;
+}
+.tag.pro{background:var(--accent-light);color:var(--accent)}
+.tag.con{background:var(--negative-light);color:var(--negative)}
+.tag.neutral{background:var(--info-light);color:var(--info)}
+
+/* Country tracker */
+.country-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1rem;
+  margin:1.5rem 0;
+}
+@media(max-width:600px){.country-grid{grid-template-columns:1fr}}
+.country-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:1.25rem 1.4rem;
+  transition:box-shadow .2s;
+}
+.country-card:hover{
+  box-shadow:0 2px 12px rgba(0,0,0,.06);
+}
+.country-card .flag-name{
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  margin-bottom:.5rem;
+}
+.country-card .flag{
+  font-size:1.4rem;
+  line-height:1;
+}
+.country-card .name{
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:.95rem;
+}
+.country-card .status{
+  display:inline-block;
+  font-size:.7rem;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  padding:.2rem .55rem;
+  border-radius:4px;
+  margin-bottom:.5rem;
+}
+.status.launched{background:var(--accent-light);color:var(--accent)}
+.status.pilot{background:var(--info-light);color:var(--info)}
+.status.development{background:var(--warning-light);color:var(--warning)}
+.status.banned{background:var(--negative-light);color:var(--negative)}
+.country-card .detail{
+  font-size:.84rem;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+/* Collapsible deeper-dive sections */
+.deeper-dive{
+  margin:1.25rem 0;
+}
+.deeper-dive summary{
+  font-family:'DM Sans',sans-serif;
+  font-size:.88rem;
+  font-weight:600;
+  color:var(--accent);
+  cursor:pointer;
+  padding:.6rem 0;
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:.4rem;
+}
+.deeper-dive summary::-webkit-details-marker{display:none}
+.deeper-dive summary::before{
+  content:'';
+  display:inline-block;
+  width:0;height:0;
+  border-left:5px solid var(--accent);
+  border-top:4px solid transparent;
+  border-bottom:4px solid transparent;
+  transition:transform .2s;
+  flex-shrink:0;
+}
+.deeper-dive[open] summary::before{
+  transform:rotate(90deg);
+}
+.deeper-dive .dive-content{
+  font-size:.88rem;
+  line-height:1.7;
+  padding:.5rem 0 .5rem 1rem;
+  border-left:2px solid var(--border);
+  margin-left:.15rem;
+}
+.deeper-dive .dive-content p{
+  margin-bottom:.75rem;
+  font-size:.88rem;
+}
+
+/* Sources */
+.sources{
+  margin-top:3rem;
+  padding-top:2rem;
+  border-top:1px solid var(--border);
+}
+.sources h2{
+  font-family:'Fraunces',serif;
+  font-size:1.1rem;
+  font-weight:600;
+  margin-bottom:1rem;
+}
+.sources ul{
+  list-style:none;
+  padding:0;
+}
+.sources li{
+  font-size:.84rem;
+  margin-bottom:.5rem;
+  padding-left:1rem;
+  text-indent:-1rem;
+  color:var(--muted);
+  line-height:1.55;
+}
+.sources a{
+  color:var(--accent);
+  text-decoration:none;
+}
+.sources a:hover{text-decoration:underline}
+
+/* General link style */
+a{color:var(--accent)}
+a:hover{color:var(--accent-bright)}
+
+/* Lists */
+ul, ol{
+  padding-left:1.4rem;
+  margin-bottom:1rem;
+}
+li{
+  font-size:.93rem;
+  margin-bottom:.35rem;
+}
+
+/* Table */
+.data-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:.85rem;
+  margin:1.25rem 0;
+  background:var(--surface);
+  border-radius:8px;
+  overflow:hidden;
+  border:1px solid var(--border);
+}
+.data-table th{
+  background:var(--panel);
+  color:var(--panel-text);
+  text-align:left;
+  padding:.65rem 1rem;
+  font-weight:600;
+  font-size:.78rem;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+.data-table td{
+  padding:.6rem 1rem;
+  border-top:1px solid var(--border);
+  vertical-align:top;
+  line-height:1.5;
+}
+.data-table tr:hover td{
+  background:var(--accent-light);
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="label">FINAN VIII · Unit 7</div>
+  <h1>Central Bank Digital Currencies: A Primer</h1>
+  <p class="subtitle">What central banks do, how money actually moves, and why CBDCs could reshape the financial system.</p>
+</header>
+
+<div class="container">
+
+<!-- ============================================================ -->
+<!-- SECTION 1: What Central Banks Do -->
+<!-- ============================================================ -->
+<div class="section">
+  <div class="section-number">Part 1</div>
+  <h2>What Central Banks Actually Do</h2>
+
+  <p>Before understanding CBDCs, you need to understand the institution that would issue them. Central banks are often described as "printing money" or "setting interest rates," but their actual role is more specific and more consequential than either phrase suggests.</p>
+
+  <p>A central bank is the sole institution authorized to issue a nation's base money: the foundational layer of currency on which everything else rests. In the United States, that institution is the Federal Reserve System (the Fed). The European Central Bank (ECB) serves the eurozone. The People's Bank of China (PBOC) serves China. Every major economy has one.</p>
+
+  <h3>The Three Core Functions</h3>
+
+  <p><strong>1. Monetary policy.</strong> The Fed's primary mandate is to promote maximum employment and stable prices (low, predictable inflation). It does this mainly by setting the <em>federal funds rate</em>, the interest rate at which banks lend reserves to each other overnight. When the Fed raises this rate, borrowing becomes more expensive throughout the economy, which slows spending and reduces inflationary pressure. When it lowers the rate, borrowing becomes cheaper, encouraging spending and investment. This single rate cascades through the entire financial system: mortgage rates, corporate bond yields, auto loan pricing, and savings account returns all move in response.</p>
+
+  <p><strong>2. Financial system stability.</strong> The Fed acts as a <em>lender of last resort</em>. When banks face sudden withdrawals and cannot borrow from each other, the Fed lends to them directly through the "discount window," preventing bank runs from cascading into systemic collapse. This function was critical during the 2008 financial crisis and again during the March 2020 COVID liquidity crunch.</p>
+
+  <p><strong>3. Payment system operation.</strong> The Fed operates the infrastructure through which banks settle payments with each other. When you send a wire transfer, the money moves between banks through Fed-operated systems (Fedwire for large-value transfers, FedNow for real-time retail payments launched in 2023, and the ACH network for batch processing). The Fed is not just a regulator of the payment system; it <em>is</em> the payment system at the foundational layer.</p>
+
+  <div class="key-concept">
+    <strong>Key Insight</strong>
+    The central bank is the only institution that creates money that has no counterparty risk. A dollar bill issued by the Fed is not a claim on anyone; it simply <em>is</em> a dollar. A dollar in your bank account, by contrast, is a claim on your bank: a promise that the bank will give you a dollar when you ask. This distinction between central bank money and commercial bank money is the entire foundation of the CBDC debate.
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 2: How Money Works Today -->
+<!-- ============================================================ -->
+<div class="section">
+  <div class="section-number">Part 2</div>
+  <h2>How Money Moves Today</h2>
+
+  <p>The money in your bank account is not what most people think it is. Understanding this is essential for understanding why CBDCs matter.</p>
+
+  <h3>Two Layers of Money</h3>
+
+  <p>Modern economies run on a two-layer system. The base layer is <strong>central bank money</strong>: physical cash (bills and coins) and digital reserves held by banks at the Fed. Only banks and certain financial institutions can hold digital central bank money. You and I can hold the physical version (cash), but we have no direct access to the Fed's digital ledger.</p>
+
+  <p>The second layer is <strong>commercial bank money</strong>: the deposits in your checking and savings accounts. When you "deposit" $1,000 at Chase, you are exchanging central bank money (cash) for a claim on Chase. Chase now owes you $1,000. Your account balance is not money stored in a vault; it is an IOU from the bank. Chase takes your deposit, keeps a fraction in reserve, and lends the rest to other borrowers. This is fractional reserve banking.</p>
+
+  <div class="flow-diagram">
+    <div class="flow-label">How money moves today</div>
+    <div class="flow-row">
+      <div class="flow-box central-bank">Federal Reserve</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box commercial-bank">JPMorgan Chase</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box you">Your checking account</div>
+    </div>
+    <div class="flow-row" style="margin-top:.5rem">
+      <div style="font-size:.78rem;color:var(--muted);text-align:center;line-height:1.5">
+        Central bank money<br>(reserves: only banks can hold)
+      </div>
+      <div style="width:2rem"></div>
+      <div style="font-size:.78rem;color:var(--muted);text-align:center;line-height:1.5">
+        Commercial bank money<br>(deposits: a claim on the bank)
+      </div>
+      <div style="width:2rem"></div>
+      <div style="font-size:.78rem;color:var(--muted);text-align:center;line-height:1.5">
+        Your balance<br>(the bank's IOU to you)
+      </div>
+    </div>
+  </div>
+
+  <p>This system works because of deposit insurance (FDIC covers up to $250,000) and central bank backstops (the lender-of-last-resort function). These guarantees make commercial bank money <em>feel</em> identical to central bank money for everyday users. When you pay for coffee with your debit card, you do not think "I am transferring a claim on my bank to a claim on the coffee shop's bank." But that is exactly what happens.</p>
+
+  <h3>The Payment Chain</h3>
+
+  <p>When you Venmo a friend $50, the money moves through a surprisingly long chain:</p>
+
+  <ol>
+    <li>Venmo debits your Venmo balance (or charges your linked bank account)</li>
+    <li>Your bank sends a payment instruction to Venmo's bank</li>
+    <li>The payment clears through the ACH network or a card network (Visa, Mastercard)</li>
+    <li>Venmo's bank credits Venmo's account</li>
+    <li>Venmo credits your friend's Venmo balance</li>
+    <li>Your friend eventually transfers to their bank, reversing the chain</li>
+  </ol>
+
+  <p>Each step involves intermediaries, each intermediary charges fees or earns float, and the process can take one to three business days for final settlement (even if the Venmo app shows "instant"). This is the infrastructure that CBDCs could bypass or restructure.</p>
+
+  <div class="key-concept">
+    <strong>The Central Question</strong>
+    What if the public could hold digital central bank money directly, without needing a commercial bank as an intermediary? That is what a CBDC would do. It would add a new path between the Federal Reserve and ordinary people: direct, digital, and without counterparty risk.
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 3: What Is a CBDC? -->
+<!-- ============================================================ -->
+<div class="section">
+  <div class="section-number">Part 3</div>
+  <h2>What Is a CBDC?</h2>
+
+  <p>A central bank digital currency is a digital form of a nation's fiat currency, issued and backed directly by the central bank. It is not cryptocurrency. It is not a stablecoin. It is not a digital version of your bank deposit. It is digital cash: a direct claim on the central bank, held by the public in electronic form.</p>
+
+  <div class="flow-diagram">
+    <div class="flow-label">With a CBDC: a new direct path</div>
+    <div class="flow-row">
+      <div class="flow-box central-bank">Federal Reserve</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box commercial-bank">JPMorgan Chase</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box you">Your bank account</div>
+    </div>
+    <div class="flow-row" style="margin-top:.35rem">
+      <div class="flow-box central-bank">Federal Reserve</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box cbdc" style="min-width:200px">Your CBDC wallet (direct)</div>
+    </div>
+  </div>
+
+  <p>Think of it this way. Today, you can hold central bank money in exactly one form: physical cash. Cash is anonymous, works offline, has no transaction fees, and requires no bank account. But it is increasingly impractical for the way people actually pay for things. A CBDC would give cash a digital equivalent: central bank money you hold electronically, transfer instantly, and use for everyday payments.</p>
+
+  <h3>What a CBDC Is Not</h3>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Often Confused With</th>
+        <th>How It Differs</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Cryptocurrency</strong> (Bitcoin, Ethereum)</td>
+        <td>Crypto is decentralized and not issued by any government. A CBDC is centralized and issued by the central bank. Crypto's value fluctuates against fiat; a CBDC <em>is</em> fiat.</td>
+      </tr>
+      <tr>
+        <td><strong>Stablecoins</strong> (USDC, USDT)</td>
+        <td>Stablecoins are private tokens pegged to a currency, backed by reserves held by a company. A CBDC is the currency itself, backed by the sovereign issuer. No peg needed because there is nothing to peg to.</td>
+      </tr>
+      <tr>
+        <td><strong>Bank deposits</strong></td>
+        <td>Your bank balance is a claim on your bank (commercial bank money). A CBDC is a claim on the central bank. Different counterparty, different risk profile.</td>
+      </tr>
+      <tr>
+        <td><strong>Payment apps</strong> (Venmo, Zelle)</td>
+        <td>Payment apps move commercial bank money through intermediaries. A CBDC could settle directly on central bank infrastructure, without intermediaries.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <details class="deeper-dive">
+    <summary>Why not just use existing digital payments?</summary>
+    <div class="dive-content">
+      <p>If Venmo and Zelle already let you send money digitally, why would a central bank need to create its own digital currency? Three reasons.</p>
+      <p>First, <strong>financial inclusion</strong>. Approximately 5.6 million US households are unbanked (no bank account at all), according to a 2023 <a href="https://www.fdic.gov/analysis/household-survey" target="_blank">FDIC survey</a>. Existing digital payment systems require a bank account or credit card. A CBDC could provide a digital payment option to people outside the banking system.</p>
+      <p>Second, <strong>payment system resilience</strong>. Today's payment infrastructure depends on a small number of private networks (Visa, Mastercard, ACH). A CBDC would give the central bank a direct, public payment rail that does not depend on private intermediaries.</p>
+      <p>Third, <strong>monetary policy transmission</strong>. If the central bank could pay interest directly on CBDC holdings or program conditional transfers (stimulus payments that expire if unspent, for example), it would have new tools for implementing monetary policy that bypass the commercial banking system entirely.</p>
+    </div>
+  </details>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 4: Design Dimensions -->
+<!-- ============================================================ -->
+<div class="section">
+  <div class="section-number">Part 4</div>
+  <h2>CBDC Design Dimensions</h2>
+
+  <p>Saying "launch a CBDC" is like saying "build a house." The details determine everything. Two CBDCs with different design choices can have radically different effects on the financial system. The four most consequential design dimensions are explored below.</p>
+
+  <div class="dimension-explorer">
+    <div class="dimension-tabs" role="tablist">
+      <button class="dim-tab" role="tab" aria-selected="true" aria-controls="panel-retail" id="tab-retail">Retail vs. Wholesale</button>
+      <button class="dim-tab" role="tab" aria-selected="false" aria-controls="panel-account" id="tab-account">Account vs. Token</button>
+      <button class="dim-tab" role="tab" aria-selected="false" aria-controls="panel-intermediated" id="tab-intermediated">Direct vs. Intermediated</button>
+      <button class="dim-tab" role="tab" aria-selected="false" aria-controls="panel-interest" id="tab-interest">Interest-Bearing or Not</button>
+    </div>
+
+    <!-- RETAIL VS WHOLESALE -->
+    <div class="dim-panel active" role="tabpanel" id="panel-retail" aria-labelledby="tab-retail">
+      <h4>Who gets access?</h4>
+      <p>This is the most fundamental design choice. It determines whether ordinary people interact with the CBDC at all.</p>
+      <div class="compare-grid">
+        <div class="compare-card">
+          <h5>Retail CBDC</h5>
+          <p>Available to the general public: individuals, businesses, anyone. This is the version that would compete with commercial bank deposits and payment apps. It is also the version that raises the hardest questions about financial stability, privacy, and bank disintermediation.</p>
+          <p><strong>Real example:</strong> China's digital yuan (e-CNY) is a retail CBDC. Over 325 million individual wallets have been created.</p>
+          <span class="tag pro">High public impact</span>
+        </div>
+        <div class="compare-card">
+          <h5>Wholesale CBDC</h5>
+          <p>Restricted to financial institutions: banks, payment processors, clearinghouses. This is an upgrade to the existing interbank settlement system (think: a better version of Fedwire). It does not change how ordinary people interact with money. It changes how banks settle with each other.</p>
+          <p><strong>Real example:</strong> Project mBridge (BIS + central banks of China, Thailand, UAE, Saudi Arabia) tests cross-border wholesale CBDC settlement.</p>
+          <span class="tag neutral">Backend infrastructure</span>
+        </div>
+      </div>
+      <div class="info-box">
+        <strong>Why it matters for fintech</strong>
+        A wholesale CBDC would affect payment infrastructure companies (Marqeta, Plaid) but leave consumer-facing fintechs mostly untouched. A retail CBDC could directly compete with neobanks (Chime, Revolut), payment processors (Stripe, Block), and lending platforms (SoFi, Affirm) depending on its other design features.
+      </div>
+    </div>
+
+    <!-- ACCOUNT VS TOKEN -->
+    <div class="dim-panel" role="tabpanel" id="panel-account" aria-labelledby="tab-account">
+      <h4>How is ownership tracked?</h4>
+      <p>This dimension determines whether using a CBDC feels more like using a bank account or more like using cash.</p>
+      <div class="compare-grid">
+        <div class="compare-card">
+          <h5>Account-Based</h5>
+          <p>The central bank (or an intermediary) maintains accounts linked to verified identities. Every transaction is recorded against a known account holder. Similar to how your bank account works today, but held at (or guaranteed by) the central bank.</p>
+          <p><strong>Trade-off:</strong> Full transaction visibility enables AML/KYC compliance but sacrifices the anonymity of cash. Every payment is traceable.</p>
+          <span class="tag con">Privacy concerns</span>
+          <span class="tag pro">AML/KYC built in</span>
+        </div>
+        <div class="compare-card">
+          <h5>Token-Based</h5>
+          <p>Value is stored in digital tokens that can be transferred between wallets without verifying the holder's identity. Closer to how physical cash works: whoever holds the token owns the value. Could potentially work offline.</p>
+          <p><strong>Trade-off:</strong> Preserves cash-like privacy but makes anti-money laundering enforcement much harder. Most central banks have rejected pure token-based designs for this reason.</p>
+          <span class="tag pro">Cash-like privacy</span>
+          <span class="tag con">AML challenges</span>
+        </div>
+      </div>
+      <div class="info-box">
+        <strong>Why it matters for fintech</strong>
+        An account-based CBDC would require identity verification infrastructure, which is exactly what companies like Plaid provide. A token-based design could make identity-verification fintechs less relevant for payments but would create demand for new wallet and custody services.
+      </div>
+    </div>
+
+    <!-- DIRECT VS INTERMEDIATED -->
+    <div class="dim-panel" role="tabpanel" id="panel-intermediated" aria-labelledby="tab-intermediated">
+      <h4>Who runs the user-facing services?</h4>
+      <p>Even if the central bank issues the currency, it does not necessarily want to manage 330 million customer accounts. This dimension determines the role of private-sector intermediaries.</p>
+      <div class="compare-grid">
+        <div class="compare-card">
+          <h5>Direct Model</h5>
+          <p>The central bank operates the CBDC system end-to-end: issues the currency, maintains accounts or wallets, processes transactions, handles customer service. No private intermediaries.</p>
+          <p><strong>Trade-off:</strong> Maximum control and simplicity, but the central bank would need to build consumer-facing technology infrastructure it has never operated. The Fed has no experience running a consumer payments app.</p>
+          <span class="tag con">Central bank as tech company</span>
+        </div>
+        <div class="compare-card">
+          <h5>Intermediated (Hybrid) Model</h5>
+          <p>The central bank issues the currency and maintains the core ledger, but private companies (banks, fintechs, or new entrants) operate the wallets, apps, and customer interfaces. This is the model the Fed's 2022 discussion paper recommended.</p>
+          <p><strong>Trade-off:</strong> Preserves the private sector's role and avoids massive central bank IT buildout, but introduces the same intermediary layer that CBDCs were partly designed to bypass.</p>
+          <span class="tag pro">Leverages existing infrastructure</span>
+        </div>
+      </div>
+      <div class="info-box">
+        <strong>Why it matters for fintech</strong>
+        The intermediated model is where fintech gets interesting. If the Fed issues a digital dollar but private companies build the wallets and payment apps, then companies like Chime, Block, or Stripe could become CBDC intermediaries. They would not be disrupted; they would be the distribution layer. The direct model, by contrast, would cut them out entirely.
+      </div>
+    </div>
+
+    <!-- INTEREST-BEARING OR NOT -->
+    <div class="dim-panel" role="tabpanel" id="panel-interest" aria-labelledby="tab-interest">
+      <h4>Does your CBDC balance earn interest?</h4>
+      <p>This single design choice has more consequences for the banking system than all the others combined.</p>
+      <div class="compare-grid">
+        <div class="compare-card">
+          <h5>Non-Interest-Bearing</h5>
+          <p>The CBDC functions like digital cash: it holds value but does not grow. This is what the Fed's 2022 discussion paper recommended. It limits the CBDC's attractiveness as a savings vehicle and reduces the risk that deposits flee from commercial banks to CBDC wallets.</p>
+          <p><strong>Real example:</strong> The European Central Bank's proposed digital euro would be non-interest-bearing, with a holding limit of approximately &#8364;3,000.</p>
+          <span class="tag pro">Limits bank disintermediation</span>
+        </div>
+        <div class="compare-card">
+          <h5>Interest-Bearing</h5>
+          <p>The CBDC pays interest on balances, potentially at a rate set directly by the central bank. This makes the CBDC a direct competitor to bank savings accounts and gives the central bank a powerful new monetary policy tool: it can transmit rate changes directly to the public without waiting for banks to adjust deposit rates.</p>
+          <p><strong>Real example:</strong> China announced in late 2025 that digital yuan holdings would begin earning interest in January 2026, making it the first major CBDC to offer this feature.</p>
+          <span class="tag con">Threatens bank deposits</span>
+          <span class="tag pro">Direct monetary policy tool</span>
+        </div>
+      </div>
+      <div class="context-box">
+        <strong>The Disintermediation Risk</strong>
+        If the Fed offered 1.5% interest on CBDC balances with zero counterparty risk, why would anyone keep money in a bank savings account paying less? Mass deposit flight from banks to the CBDC would reduce banks' ability to fund lending, potentially contracting credit availability across the economy. This is the single biggest concern central bankers have about retail CBDCs, and it is why most proposed designs include holding limits (caps on how much CBDC any individual can hold).
+      </div>
+    </div>
+  </div><!-- end dimension-explorer -->
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 5: CBDCs Around the World -->
+<!-- ============================================================ -->
+<div class="section">
+  <div class="section-number">Part 5</div>
+  <h2>CBDCs Around the World</h2>
+
+  <p>CBDCs are a global phenomenon, not an American one. As of early 2026, 137 countries representing 98% of global GDP are exploring CBDCs in some form, according to the <a href="https://www.atlanticcouncil.org/cbdctracker/" target="_blank">Atlantic Council's CBDC Tracker</a>. Three countries have launched retail CBDCs. Several major economies are in advanced pilots or preparation phases. One (the United States) has prohibited development for now. No two countries are making the same design choices, which means understanding CBDCs requires looking at what is actually being built, what problems each country is trying to solve, and what trade-offs different designs create.</p>
+
+  <div class="country-grid">
+    <div class="country-card">
+      <div class="flag-name">
+        <span class="flag">&#x1F1E8;&#x1F1F3;</span>
+        <span class="name">China: Digital Yuan (e-CNY)</span>
+      </div>
+      <span class="status pilot">Advanced Pilot</span>
+      <div class="detail">The world's largest CBDC pilot. Over 325 million wallets, 7.3 trillion yuan (~$1 trillion) in cumulative transactions. Retail, account-based, intermediated through commercial banks. Beginning January 2026, digital yuan holdings earn interest, making it the first major CBDC to function as "digital deposit money" rather than digital cash. Covered by deposit insurance.</div>
+    </div>
+
+    <div class="country-card">
+      <div class="flag-name">
+        <span class="flag">&#x1F1EA;&#x1F1FA;</span>
+        <span class="name">Europe: Digital Euro</span>
+      </div>
+      <span class="status development">Preparation Phase</span>
+      <div class="detail">The ECB entered its "preparation phase" in November 2023 after a two-year investigation. Real-world pilots with commercial banks are underway. Proposed design: retail, non-interest-bearing, with a holding limit of approximately &euro;3,000 per person. Earliest possible launch: 2028 or 2029. Requires EU legislative approval.</div>
+    </div>
+
+    <div class="country-card">
+      <div class="flag-name">
+        <span class="flag">&#x1F1FA;&#x1F1F8;</span>
+        <span class="name">United States: Banned</span>
+      </div>
+      <span class="status banned">Currently Prohibited</span>
+      <div class="detail">In January 2025, President Trump signed an <a href="https://www.whitehouse.gov/presidential-actions/executive-order-strengthening-american-leadership-in-digital-financial-technology/" target="_blank">executive order</a> prohibiting federal agencies from developing or promoting a CBDC. Congress followed with the CBDC Anti-Surveillance State Act. These are policy choices, not constitutional barriers: a future administration could reverse course. The Fed's January 2022 <a href="https://www.federalreserve.gov/publications/january-2022-cbdc.htm" target="_blank">discussion paper</a> remains the most thorough US analysis of CBDC design, and the design questions it raises are the same ones every other central bank is working through today.</div>
+    </div>
+
+    <div class="country-card">
+      <div class="flag-name">
+        <span class="flag">&#x1F1E7;&#x1F1F8; &#x1F1EF;&#x1F1F2; &#x1F1F3;&#x1F1EC;</span>
+        <span class="name">Launched: Bahamas, Jamaica, Nigeria</span>
+      </div>
+      <span class="status launched">Live</span>
+      <div class="detail">Three countries have fully launched retail CBDCs. The Bahamas' Sand Dollar (2020) and Jamaica's JAM-DEX (2022) target financial inclusion in island economies with limited banking infrastructure. Nigeria's eNaira (2021) has seen limited adoption despite government promotion. All three are relatively small economies; no G7 nation has launched.</div>
+    </div>
+  </div>
+
+  <details class="deeper-dive">
+    <summary>The geopolitical dimension: CBDCs and de-dollarization</summary>
+    <div class="dive-content">
+      <p>CBDCs are not just domestic payment systems. They are potential tools for reshaping international finance. China's digital yuan is being tested for cross-border settlement through Project mBridge (a collaboration with the BIS and central banks of Thailand, the UAE, and Saudi Arabia). If countries can settle trade directly in digital yuan without converting to dollars first, it reduces dependence on the US-dominated SWIFT network and dollar-denominated correspondent banking.</p>
+      <p>This connects directly to the de-dollarization dynamics you will study in Unit 8. The question is not just whether the US builds a CBDC; it is whether the <em>absence</em> of a US CBDC accelerates the adoption of alternatives.</p>
+    </div>
+  </details>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 6: Why This Matters for Fintech -->
+<!-- ============================================================ -->
+<div class="section">
+  <div class="section-number">Part 6</div>
+  <h2>Why This Matters for Fintech</h2>
+
+  <p>Every fintech company you studied in Unit 6 exists in the space between the central bank and the end user. They are intermediaries: they make payments faster, deposits more accessible, lending more efficient, or infrastructure more interoperable. A CBDC redesigns that space. Depending on its design, a CBDC could eliminate the need for some of these intermediaries, create new infrastructure that others can build on, or prove irrelevant to categories it does not touch.</p>
+
+  <h3>The Competitive Logic</h3>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>CBDC Design Feature</th>
+        <th>Most Affected Fintech Category</th>
+        <th>Mechanism</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Zero-fee P2P and merchant payments</td>
+        <td>Payment processors (Stripe, Block, Toast)</td>
+        <td>Merchants gain a costless alternative to card interchange fees (typically 1.5%&ndash;3.5% per transaction)</td>
+      </tr>
+      <tr>
+        <td>Interest-bearing balances</td>
+        <td>Neobanks (Chime, Revolut), deposit-taking fintechs (SoFi)</td>
+        <td>CBDC competes directly with savings products; zero counterparty risk may attract risk-averse depositors</td>
+      </tr>
+      <tr>
+        <td>Open API infrastructure</td>
+        <td>Infrastructure providers (Plaid, Marqeta)</td>
+        <td>New programmable payment rails could create demand for connectivity services, or could replace proprietary infrastructure</td>
+      </tr>
+      <tr>
+        <td>Real-time settlement</td>
+        <td>BNPL providers (Affirm), payment processors</td>
+        <td>Instant settlement reduces float revenue and changes the economics of short-term credit products</td>
+      </tr>
+      <tr>
+        <td>Third-party wallet providers</td>
+        <td>Neobanks, payment apps</td>
+        <td>If fintechs can serve as CBDC wallet providers, they gain a new distribution role; if restricted to banks, they lose ground</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="key-concept">
+    <strong>Your Assignment</strong>
+    In the Unit 7 assignment, you will apply this analysis to a specific company. You will receive a detailed hypothetical CBDC scenario with specific design features and assess its impact on the company you analyzed in Unit 6: how each revenue stream would be affected, through what mechanism, and what strategic response the company should pursue.
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SOURCES -->
+<!-- ============================================================ -->
+<div class="sources">
+  <h2>Sources and Further Reading</h2>
+  <ul>
+    <li>Federal Reserve Board. <a href="https://www.federalreserve.gov/publications/january-2022-cbdc.htm" target="_blank">"Money and Payments: The U.S. Dollar in the Age of Digital Transformation."</a> January 2022.</li>
+    <li>Bank for International Settlements. <a href="https://www.bis.org/publ/othp33.pdf" target="_blank">"Central bank digital currencies: foundational principles and core features."</a> October 2020.</li>
+    <li>Atlantic Council. <a href="https://www.atlanticcouncil.org/cbdctracker/" target="_blank">Central Bank Digital Currency Tracker.</a> Updated regularly.</li>
+    <li>CSIS. <a href="https://www.csis.org/analysis/central-bank-digital-currency-design-choices-and-impacts-currency-internationalization" target="_blank">"Central Bank Digital Currency, Design Choices, and Impacts on Currency Internationalization."</a></li>
+    <li>Federal Reserve Board. <a href="https://www.federalreserve.gov/monetarypolicy/monetary-policy-what-are-its-goals-how-does-it-work.htm" target="_blank">"Monetary Policy: What Are Its Goals? How Does It Work?"</a></li>
+    <li>FDIC. <a href="https://www.fdic.gov/analysis/household-survey" target="_blank">National Survey of Unbanked and Underbanked Households.</a> 2023.</li>
+    <li>Peterson Institute for International Economics. <a href="https://www.piie.com/blogs/realtime-economics/2026/china-gives-state-backed-digital-cash-us-and-europe-should-take-note" target="_blank">"China gives up on state-backed digital cash."</a> 2026.</li>
+    <li>BIS. <a href="https://www.bis.org/publ/bppdf/bispap159.htm" target="_blank">"Advancing in tandem: results of the 2024 BIS survey on central bank digital currencies and crypto."</a> August 2025.</li>
+  </ul>
+</div>
+
+</div><!-- end container -->
+
+<script>
+// Tab switching for design dimensions
+const tabs = document.querySelectorAll('.dim-tab');
+const panels = document.querySelectorAll('.dim-panel');
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+    panels.forEach(p => p.classList.remove('active'));
+    tab.setAttribute('aria-selected', 'true');
+    const targetId = tab.getAttribute('aria-controls');
+    document.getElementById(targetId).classList.add('active');
+  });
+
+  tab.addEventListener('keydown', (e) => {
+    const tabArr = Array.from(tabs);
+    const idx = tabArr.indexOf(tab);
+    let newIdx = idx;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      newIdx = (idx + 1) % tabArr.length;
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      newIdx = (idx - 1 + tabArr.length) % tabArr.length;
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      newIdx = 0;
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      newIdx = tabArr.length - 1;
+    }
+    if (newIdx !== idx) {
+      tabArr[newIdx].click();
+      tabArr[newIdx].focus();
+    }
+  });
+});
+</script>
+
+</body>
+</html>
